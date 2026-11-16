@@ -1,12 +1,11 @@
 ## TP 01
-
 # **Installer le JDK 25**
 
 # **1.**
 ![[Pasted image 20261112103306.png]]
 
 # **2.** / **3.**
-
+A
 ```
 PS C:\Users\jogue> java --version
 java 25.0.5.0.3 2026-10-25 LTS
@@ -46,7 +45,7 @@ Bonjour !
 ```
 
 # **8.**
-Il retournera une erreur 
+Il retournera une erreur
 
 ```
 PS C:\Users\jogue\OneDrive\Documents\TP Java> java Calculatrice.class
@@ -116,7 +115,7 @@ C:\Users\jogue\OneDrive\Documents\TP Java\Calculatrice\out\production\Calculatri
 ```
 
 # **16.**
-Pour les deux premières ca va marcher mais la dernière il n'y a pas d'argument donc il y'aura un problème 
+Pour les deux premières ca va marcher mais la dernière il n'y a pas d'argument donc il y'aura un problème
 
 ```
 PS C:\Users\jogue\OneDrive\Documents\TP Java\calculatrice> java -cp out org.sebsy.calc.Bonjour Harry Potter  
@@ -142,4 +141,150 @@ Bonjour Harry !
 "C:\Users\jogue\OneDrive\Documents\TP Java\calculatrice\out\org\sebsy\calc\Bonjour.class"
 ```
 
-20
+
+## TP 02
+# **1. / 2.**
+```
+package org.sebsy.calc;  
+import java.util.Scanner;  
+  
+public class Calculatrice {  
+    public static void main(){  
+        Scanner nombre1 = new Scanner(System.in);  
+        System.out.print("Entrez le nombre 1 : ");  
+  
+        Scanner nombre2 = new Scanner(System.in);  
+        System.out.print("Entrez le nombre 2 : ");  
+        int age = nombre2.nextInt();  
+    }  
+}
+```
+# **3.**
+## Prédictions
+```
+Premier nombre : 7  
+Second nombre : 8  
+7 + 8 = 15  
+7 - 8 = -1  
+7 x 8 = 56  
+7 / 8 = 0  
+7 % 8 = 7  
+Division réelle = 0.875
+```   
+
+```
+Premier nombre : 2147483647  
+Second nombre : 1  
+2147483647 + 1 = -2147483648  
+2147483647 - 1 = 2147483646  
+2147483647 x 1 = 2147483647  
+2147483647 / 1 = 2147483647  
+2147483647 % 1 = 0  
+Division réelle = 2.147483647E9
+```
+
+# **4. / 5. / 6. / 7.
+```
+  
+package org.sebsy.calc;  
+  
+import java.util.Scanner;  
+  
+public class Calculatrice {  
+    public static void main(String[] args) {  
+  
+        // Scanner permet de lire les saisies au clavier.  
+        Scanner scanner = new Scanner(System.in);  
+  
+        System.out.print("Premier nombre : ");  
+        // int permet de stocker un entier signé sur 32 bits, sans décimales.  
+        int nombre1 = scanner.nextInt();  
+  
+        System.out.print("Second nombre : ");  
+        // int permet de stocker un entier sans partie décimale.  
+        int nombre2 = scanner.nextInt();  
+  
+        System.out.print("Opérateur : ");  
+        char operateur = scanner.nextLine().charAt(0);  
+  
+        System.out.println("Opérateur demandé : " + operateur);  
+  
+        System.out.println(nombre1 + " + " + nombre2 + " = " + (nombre1 + nombre2));  
+        System.out.println(nombre1 + " - " + nombre2 + " = " + (nombre1 - nombre2));  
+        System.out.println(nombre1 + " x " + nombre2 + " = " + (nombre1 * nombre2));  
+  
+        if (nombre2 != 0) {  
+            System.out.println(nombre1 + " / " + nombre2 + " = " + (nombre1 / nombre2));  
+            System.out.println(nombre1 + " % " + nombre2 + " = " + (nombre1 % nombre2));  
+            System.out.println("Division réelle = " + ((double) nombre1 / nombre2));  
+        } else {  
+            System.out.println("Division impossible par zéro");  
+        }  
+  
+        scanner.close();  
+    }  
+}
+```
+
+# **9.**
+J'ai cette erreur
+```
+Exception in thread "main" java.lang.StringIndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:55)
+	at java.base/jdk.internal.util.Preconditions$1.apply(Preconditions.java:52)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:213)
+	at java.base/jdk.internal.util.Preconditions$4.apply(Preconditions.java:210)
+	at java.base/jdk.internal.util.Preconditions.outOfBounds(Preconditions.java:98)
+	at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Preconditions.java:106)
+	at java.base/jdk.internal.util.Preconditions.checkIndex(Preconditions.java:302)
+	at java.base/java.lang.String.checkIndex(String.java:4904)
+	at java.base/java.lang.StringLatin1.charAt(StringLatin1.java:45)
+	at java.base/java.lang.String.charAt(String.java:1624)
+	at org.sebsy.calc.Calculatrice.main(Calculatrice.java:21)
+```
+
+# **10.**
+L'erreur était que lorsque que nous passions à la saisie de l'opérateur ce n'était pas possible car c'est un int avant dans le scanner donc il faut vider le buffer pour rentrer un char qui est l'opérateur
+
+# **11. / 12.**
+
+```
+if (nombre2 != 0) {  
+    System.out.println(nombre1 + " / " + nombre2 + " = " + (nombre1 / nombre2));  
+    System.out.println(nombre1 + " % " + nombre2 + " = " + (nombre1 % nombre2));  
+    System.out.println("Division réelle = " + ((double) nombre1 / nombre2));  
+} else {  
+    System.out.println("Division impossible par zéro");  
+}
+```
+Ne peut pas diviser, faire de modulo ou de division réel lorsqu'un des nombres est égal à zéro. Il y'aura donc une erreur lors du calcul. Avec cette condition il vérifiera si la saisie n'est pas égal à zéro.
+
+# **13.**
+```
+"C:\Program Files\Java\jdk-25.0.5.0.3\bin\java.exe" "-javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2026.3\plugins\java\lib\idea_rt.jar=49787" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath "C:\Users\jogue\OneDrive\Documents\TP Java\calculatrice\out\production\calculatrice" org.sebsy.calc.Calculatrice
+Premier nombre : 5
+Second nombre : 4
+Opérateur : +
+Opérateur demandé : +
+5 + 4 = 9
+5 - 4 = 1
+5 x 4 = 20
+5 / 4 = 1
+5 % 4 = 1
+Division réelle = 1.25
+```
+
+# **14.**
+
+![[Pasted image 20261116105710.png]]
+
+![[Pasted image 20261116110012.png]]
+
+# **15.**
+
+![[Pasted image 20261116110055.png]]
+On voit bien que le programmes est en attentes de calculer la division réelle. Elle n'apparait pas car on a mis un point d'arrêt sur division réelle
+
+# **16.**
+A la fin tout s'affiche 
+
