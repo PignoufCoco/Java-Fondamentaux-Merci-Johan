@@ -288,3 +288,92 @@ On voit bien que le programmes est en attentes de calculer la division réelle. 
 # **16.**
 A la fin tout s'affiche 
 
+## TP 01
+# **6. / 7.**
+``` 
+
+
+package org.sebsy.calc;
+
+import java.util.Scanner;
+
+public class Calculatrice {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        boolean continuer = true;
+
+        do {
+            System.out.print("Premier nombre ou quitter : ");
+
+            if (scanner.hasNextDouble()) {
+                double nombre1 = scanner.nextDouble();
+
+                System.out.print("Opérateur : ");
+                char operateur = scanner.next().charAt(0);
+
+                System.out.print("Second nombre : ");
+                double nombre2 = scanner.nextDouble();
+
+                double resultat = switch (operateur) {
+                    case '+' -> nombre1 + nombre2;
+                    case '-' -> nombre1 - nombre2;
+                    case '*' -> nombre1 * nombre2;
+                    case '/' -> nombre2 != 0 ? nombre1 / nombre2 : 0;
+                    default -> 0;
+                };
+
+                if (operateur == '/' && nombre2 == 0) {
+                    System.out.println("Division impossible");
+                } else {
+                    System.out.println("Résultat = " + resultat);
+                }
+
+            } else {
+                String saisie = scanner.next();
+
+                if (saisie.equals("quitter")) {
+                    continuer = false;
+                }
+            }
+
+        } while (continuer);
+
+        System.out.println("Au revoir.");
+        scanner.close();
+    }
+}
+```
+** 8. **
+```
+Premier nombre ou quitter : 1
+Opérateur : /
+Second nombre : 0
+Division impossible
+```
+
+** 9. **
+On compare avec equals car c'est une chaine de caractere
+
+** 10. **
+```
+package org.sebsy.calc;
+
+public class BoucleInfinie {
+    public static void main(String[] args) {
+        //l'erreur vient du faite que le compteur ne se décrémente jamais, 
+        //il aurait fallaut décrémenter le compteur pour qu'un jour il soit égal à nombres[0]
+        int[] nombres = {10, 20, 30, 40};
+        int compteur = 41;
+
+        do {
+            for (int i = 0; i < nombres.length; i++) {
+                compteur += 1;
+                System.out.println(compteur);
+            }
+        } while (nombres[0] != compteur);
+    }
+}
+```
+
+** 11. **
+3. il y'aurai fizz ==> 27, Buzz ==> 14 et FizzBuzz ==> 6 fois et Nombres normaux ==> 53

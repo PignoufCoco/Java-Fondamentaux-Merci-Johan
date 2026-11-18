@@ -5,38 +5,46 @@ import java.util.Scanner;
 
 public class Calculatrice {
     public static void main(String[] args) {
-
-        // Scanner permet de lire les saisies au clavier.
         Scanner scanner = new Scanner(System.in);
+        boolean continuer = true;
 
-        System.out.print("Premier nombre : ");
-        // int permet de stocker un entier signé sur 32 bits, sans décimales.
-        int nombre1 = scanner.nextInt();
+        do {
+            System.out.print("Premier nombre ou quitter : ");
 
-        System.out.print("Second nombre : ");
-        // int permet de stocker un entier sans partie décimale.
-        int nombre2 = scanner.nextInt();
-        // Consomme le retour à la ligne laissé par nextInt().
-        scanner.nextLine();
+            if (scanner.hasNextDouble()) {
+                double nombre1 = scanner.nextDouble();
 
-        System.out.print("Opérateur : ");
-        // char permet de stocker un seul caractère représentant l'opérateur.
+                System.out.print("Opérateur : ");
+                char operateur = scanner.next().charAt(0);
 
-        char operateur = scanner.nextLine().charAt(0);
+                System.out.print("Second nombre : ");
+                double nombre2 = scanner.nextDouble();
 
-        System.out.println("Opérateur demandé : " + operateur);
+                double resultat = switch (operateur) {
+                    case '+' -> nombre1 + nombre2;
+                    case '-' -> nombre1 - nombre2;
+                    case '*' -> nombre1 * nombre2;
+                    case '/' -> nombre2 != 0 ? nombre1 / nombre2 : 0;
+                    default -> 0;
+                };
 
-        System.out.println(nombre1 + " + " + nombre2 + " = " + (nombre1 + nombre2));
-        System.out.println(nombre1 + " - " + nombre2 + " = " + (nombre1 - nombre2));
-        System.out.println(nombre1 + " x " + nombre2 + " = " + (nombre1 * nombre2));
+                if (operateur == '/' && nombre2 == 0) {
+                    System.out.println("Division impossible");
+                } else {
+                    System.out.println("Résultat = " + resultat);
+                }
 
-        System.out.println(nombre1 + " / " + nombre2 + " = " + (nombre2 != 0 ? nombre1 / nombre2 : 0));
+            } else {
+                String saisie = scanner.next();
 
-        System.out.println(nombre1 + " % " + nombre2 + " = " + (nombre2 != 0 ? nombre1 % nombre2 : 0));
+                if (saisie.equals("quitter")) {
+                    continuer = false;
+                }
+            }
 
-        System.out.println("Division réelle = " + ((double) nombre1 / nombre2));  System.out.println("Division impossible par zéro");
+        } while (continuer);
 
-
+        System.out.println("Au revoir.");
         scanner.close();
     }
 }
