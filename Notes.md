@@ -532,3 +532,20 @@ src\org\sebsy\stats\Stats.java:57: error: method moyenne(int[]) is already defin
 1 error
 ```
 J'ai retiré la méthode ensuite. Les deux `moyenne(int[])` ont la même signature, c'est la seule chose que le compilateur regarde pour choisir. Le type de retour n'en fait pas partie.
+
+## Prédiction étape 14
+Avec `note = 12` et `notes = {12, 8, 15}`, je pense que le programme affichera
+```
+Note : 12, première case : 24
+[24, 8, 15]
+```
+La note ne change pas car la méthode reçoit une copie du nombre. La première case est doublée car la méthode reçoit une copie de la référence mais elle désigne le même tableau. Pour la troisième méthode, elle change seulement sa propre variable, donc le tableau de `main` ne change pas.
+
+## Observations étape 14
+```
+Note : 12, première case : 24
+[24, 8, 15]
+```
+Il n'y a aucun écart avec ma prédiction.
+- `doubler` ne change pas la note de `main` : Java passe une copie du nombre, donc la méthode double sa copie et la copie disparait à la fin.
+- `doublerPremiere` change bien le tableau : la copie de la référence désigne le même tableau que `main`, donc modifier la case 0 se voit dehors. Par contre `remplacer` ne change rien : elle donne un nouveau tableau à sa copie de la référence, mais la variable `notes` de `main` désigne toujours l'ancien tableau. Tout est passé par valeur, même un tableau.
