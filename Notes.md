@@ -549,3 +549,30 @@ Note : 12, première case : 24
 Il n'y a aucun écart avec ma prédiction.
 - `doubler` ne change pas la note de `main` : Java passe une copie du nombre, donc la méthode double sa copie et la copie disparait à la fin.
 - `doublerPremiere` change bien le tableau : la copie de la référence désigne le même tableau que `main`, donc modifier la case 0 se voit dehors. Par contre `remplacer` ne change rien : elle donne un nouveau tableau à sa copie de la référence, mais la variable `notes` de `main` désigne toujours l'ancien tableau. Tout est passé par valeur, même un tableau.
+
+## Prédiction étape 15
+La méthode fournie renvoie toujours `false`, donc elle passe seulement les vérifications où la réponse attendue est `false`. Il y en a 3 sur 6 (les cas `3, 1, 9`, `5, 0, 6` et `4, 1, 10`), donc je prédis `3/6 vérifications passent`.
+
+## Observations étape 15
+```
+ÉCHEC : fabriquerMur(3, 1, 8) rend false au lieu de true
+ÉCHEC : fabriquerMur(3, 2, 10) rend false au lieu de true
+ÉCHEC : fabriquerMur(0, 2, 10) rend false au lieu de true
+3/6 vérifications passent
+```
+Il n'y a pas d'écart avec ma prédiction : les trois vérifications qui attendent `true` échouent et les trois qui attendent `false` passent.
+
+## Étape 16
+Le fichier `FabriquerMur.java` n'était pas dans mon projet, je l'ai recréé d'après la description de l'énoncé avec six vérifications.
+
+Première version, avec seulement les grandes briques (`return nbGrandes * 5 == longueur;`)
+```
+ÉCHEC : fabriquerMur(3, 1, 8) rend false au lieu de true
+5/6 vérifications passent
+```
+Il manque les petites briques pour combler ce qui reste.
+
+Version finale : on pose le plus de grandes briques possible puis on regarde si les petites suffisent pour le reste
+```
+6/6 vérifications passent
+```
