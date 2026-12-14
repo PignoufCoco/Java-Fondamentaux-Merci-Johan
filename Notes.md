@@ -447,3 +447,34 @@ Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 5 out
 	at org.sebsy.stats.Bornes.main(Bornes.java:9)
 ```
 La trace désigne la ligne 9, le `System.out.println(notes[i]);`, et pas la ligne du `for`. C'est là que Java essaie de lire la case 5, mais l'erreur vient de la borne du `for` à la ligne 8. J'ai corrigé avec `i < notes.length`.
+# TP 05
+## Avant
+Calculatrice avec `7 + 8`, puis `7 / 0`, puis `quitter`
+```
+Premier nombre ou quitter : 7
+Opérateur : +
+Second nombre : 8
+Résultat = 15.0
+Premier nombre ou quitter : 7
+Opérateur : /
+Second nombre : 0
+Division impossible
+Premier nombre ou quitter : quitter
+Au revoir.
+```
+
+Releve avec 5 notes `12 8 15 20 9` et la recherche de la note 15
+```
+Combien de notes ? 5
+Note 1 : 12
+Note 2 : 8
+Note 3 : 15
+Note 4 : 20
+Note 5 : 9
+Somme : 64
+Moyenne : 12.8
+Minimum : 8
+Maximum : 20
+Note à chercher : 15
+Position : 2
+```
