@@ -519,7 +519,7 @@ Maximum : 17
 
 # TP 05 - Approfondissement
 ## Prédiction étape 11
-Je pense que ça ne compile pas. Les deux méthodes `moyenne(int[])` auraient le même nom et les mêmes paramètres, il n'y a que le type de retour qui change. Pour Java la signature c'est le nom et les paramètres, pas le type de retour, donc le compilateur ne saurait pas laquelle appeler.
+Je pense que ça ne compile pas. Les deux méthodes `moyenne(int[])` auraient le même nom et les mêmes paramètres, il n'y a que le type de retour qui change. Il va y avoir un problème car il na va pas savoir quelle méthode appeler
 
 ## Observations étape 10 / 11
 La deuxième méthode `moyenne(double[])` est utilisée dans `Releve` sur trois moyennes par matière `{13.5, 11.25, 15}` et affiche `Moyenne des matières : 13.25`.
@@ -539,40 +539,45 @@ Avec `note = 12` et `notes = {12, 8, 15}`, je pense que le programme affichera
 Note : 12, première case : 24
 [24, 8, 15]
 ```
-La note ne change pas car la méthode reçoit une copie du nombre. La première case est doublée car la méthode reçoit une copie de la référence mais elle désigne le même tableau. Pour la troisième méthode, elle change seulement sa propre variable, donc le tableau de `main` ne change pas.
+
 
 ## Observations étape 14
 ```
 Note : 12, première case : 24
 [24, 8, 15]
 ```
-Il n'y a aucun écart avec ma prédiction.
-- `doubler` ne change pas la note de `main` : Java passe une copie du nombre, donc la méthode double sa copie et la copie disparait à la fin.
-- `doublerPremiere` change bien le tableau : la copie de la référence désigne le même tableau que `main`, donc modifier la case 0 se voit dehors. Par contre `remplacer` ne change rien : elle donne un nouveau tableau à sa copie de la référence, mais la variable `notes` de `main` désigne toujours l'ancien tableau. Tout est passé par valeur, même un tableau.
+Ma prédiction était bonne
+
 
 ## Prédiction étape 15
-La méthode fournie renvoie toujours `false`, donc elle passe seulement les vérifications où la réponse attendue est `false`. Il y en a 3 sur 6 (les cas `3, 1, 9`, `5, 0, 6` et `4, 1, 10`), donc je prédis `3/6 vérifications passent`.
+Je pense qu'il y aura 5 bonnes réponses, donc `5/6 vérifications passent`.
 
 ## Observations étape 15
 ```
-ÉCHEC : fabriquerMur(3, 1, 8) rend false au lieu de true
-ÉCHEC : fabriquerMur(3, 2, 10) rend false au lieu de true
-ÉCHEC : fabriquerMur(0, 2, 10) rend false au lieu de true
-3/6 vérifications passent
+ÉCHEC fabriquerMur(3, 1, 8) : attendu true, obtenu false
+ÉCHEC fabriquerMur(3, 2, 10) : attendu true, obtenu false
+ÉCHEC fabriquerMur(3, 2, 8) : attendu true, obtenu false
+ÉCHEC fabriquerMur(6, 1, 11) : attendu true, obtenu false
+2/6 vérifications passent
 ```
-Il n'y a pas d'écart avec ma prédiction : les trois vérifications qui attendent `true` échouent et les trois qui attendent `false` passent.
+Ma prédiction était fausse, il y en a 2 et pas 5. La méthode renvoie toujours `false`, donc elle passe seulement les vérifications qui attendent `false`. Dans le fichier il n'y en a que deux (`3, 1, 9` et `3, 2, 9`), les quatre autres attendent `true`.
 
 ## Étape 16
-Le fichier `FabriquerMur.java` n'était pas dans mon projet, je l'ai recréé d'après la description de l'énoncé avec six vérifications.
-
-Première version, avec seulement les grandes briques (`return nbGrandes * 5 == longueur;`)
+Première exécution, avec la méthode fournie (`return false;`)
 ```
-ÉCHEC : fabriquerMur(3, 1, 8) rend false au lieu de true
-5/6 vérifications passent
+2/6 vérifications passent
+```
+
+Deuxième exécution, avec seulement les grandes briques (`return nbGrandes * 5 == longueur;`)
+```
+ÉCHEC fabriquerMur(3, 1, 8) : attendu true, obtenu false
+ÉCHEC fabriquerMur(3, 2, 8) : attendu true, obtenu false
+ÉCHEC fabriquerMur(6, 1, 11) : attendu true, obtenu false
+3/6 vérifications passent
 ```
 Il manque les petites briques pour combler ce qui reste.
 
-Version finale : on pose le plus de grandes briques possible puis on regarde si les petites suffisent pour le reste
+Troisième exécution, on pose le plus de grandes briques possible puis on regarde si les petites suffisent pour le reste
 ```
 6/6 vérifications passent
 ```

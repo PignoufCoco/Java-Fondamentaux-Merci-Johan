@@ -1,7 +1,22 @@
 package org.sebsy.calc;
 
+/**
+ * Can a wall of the given length be built with small bricks (1 m) and big bricks (5 m)?
+ * main runs self-checks and prints how many pass; a failing case is printed with its details.
+ */
 public class FabriquerMur {
-    // Peut-on faire un mur de "longueur" mètres avec nbPetites briques de 1 m et nbGrandes briques de 5 m ?
+
+    public static void main(String[] args) {
+        int passes = 0;
+        if (verifier(3, 1, 8, true)) passes++;
+        if (verifier(3, 1, 9, false)) passes++;
+        if (verifier(3, 2, 10, true)) passes++;
+        if (verifier(3, 2, 8, true)) passes++;
+        if (verifier(3, 2, 9, false)) passes++;
+        if (verifier(6, 1, 11, true)) passes++;
+        System.out.println(passes + "/" + 6 + " vérifications passent");
+    }
+
     static boolean fabriquerMur(int nbPetites, int nbGrandes, int longueur) {
         // On pose le plus de grandes briques possible, sans dépasser le mur ni ce qu'on a
         int grandesPosees = Math.min(nbGrandes, longueur / 5);
@@ -10,24 +25,12 @@ public class FabriquerMur {
         return reste <= nbPetites;
     }
 
-    // Compare la réponse de fabriquerMur à la réponse attendue, affiche le cas s'il échoue
-    static boolean verifier(int nbPetites, int nbGrandes, int longueur, boolean attendu) {
-        boolean reponse = fabriquerMur(nbPetites, nbGrandes, longueur);
-        if (reponse != attendu) {
-            System.out.println("ÉCHEC : fabriquerMur(" + nbPetites + ", " + nbGrandes + ", " + longueur
-                    + ") rend " + reponse + " au lieu de " + attendu);
+    static boolean verifier(int petites, int grandes, int longueur, boolean attendu) {
+        boolean obtenu = fabriquerMur(petites, grandes, longueur);
+        if (obtenu != attendu) {
+            System.out.println("ÉCHEC fabriquerMur(" + petites + ", " + grandes + ", " + longueur
+                    + ") : attendu " + attendu + ", obtenu " + obtenu);
         }
-        return reponse == attendu;
-    }
-
-    public static void main(String[] args) {
-        int reussies = 0;
-        if (verifier(3, 1, 8, true)) reussies++;
-        if (verifier(3, 1, 9, false)) reussies++;
-        if (verifier(3, 2, 10, true)) reussies++;
-        if (verifier(5, 0, 6, false)) reussies++;
-        if (verifier(0, 2, 10, true)) reussies++;
-        if (verifier(4, 1, 10, false)) reussies++;
-        System.out.println(reussies + "/6 vérifications passent");
+        return obtenu == attendu;
     }
 }
