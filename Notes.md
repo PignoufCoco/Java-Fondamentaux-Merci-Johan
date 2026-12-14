@@ -404,4 +404,33 @@ Maximum : 20
 ```
 
 ## Recherche
+Avec le relevé `12 8 12` et la note 12 
+```
+Note à chercher : 12
+Position : 0
+```
+C'est la position 0 car la boucle s'arrête dès qu'elle trouve la note, donc elle ne voit jamais le deuxième 12. Pour une note absente, elle affiche `Cette note n'est pas dans le relevé`
+
 ## Traces
+**Releve avec 0 note**
+```
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0
+	at org.sebsy.stats.Releve.main(Releve.java:26)
+```
+- l'index demandé : 0
+- la taille du tableau : 0
+- la ligne : 26, elle contient `int min = notes[0];`
+
+Le tableau est vide donc la case 0 n'existe pas. J'ai corrigé en redemandant le nombre de notes tant qu'il est inférieur à 1, avec un `do-while`. En répondant `0` puis `-2`, la question est reposée au lieu de planter.
+
+**Bornes avec `i <= notes.length`**
+```
+12
+8
+15
+20
+9
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5
+	at org.sebsy.stats.Bornes.main(Bornes.java:9)
+```
+La trace désigne la ligne 9, le `System.out.println(notes[i]);`, et pas la ligne du `for`. C'est là que Java essaie de lire la case 5, mais l'erreur vient de la borne du `for` à la ligne 8. J'ai corrigé avec `i < notes.length`.

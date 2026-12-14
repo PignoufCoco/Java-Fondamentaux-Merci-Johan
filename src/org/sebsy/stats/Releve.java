@@ -6,8 +6,12 @@ public class Releve {
     public static void main(String[] args) {
         Scanner clavier = new Scanner(System.in);
 
-        System.out.print("Combien de notes ? ");
-        int taille = clavier.nextInt();
+        // On redemande tant qu'il y a moins d'une note
+        int taille;
+        do {
+            System.out.print("Combien de notes ? ");
+            taille = clavier.nextInt();
+        } while (taille < 1);
 
         int[] notes = new int[taille];
 
@@ -40,5 +44,22 @@ public class Releve {
         System.out.println("Moyenne : " + moyenne);
         System.out.println("Minimum : " + min);
         System.out.println("Maximum : " + max);
+
+        // Recherche : -1 veut dire "pas trouvée"
+        System.out.print("Note à chercher : ");
+        int recherche = clavier.nextInt();
+        int position = -1;
+        for (int i = 0; i < notes.length; i++) {
+            if (notes[i] == recherche) {
+                position = i;
+                break;
+            }
+        }
+
+        if (position == -1) {
+            System.out.println("Cette note n'est pas dans le relevé");
+        } else {
+            System.out.println("Position : " + position);
+        }
     }
 }
