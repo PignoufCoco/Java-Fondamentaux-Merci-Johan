@@ -493,3 +493,26 @@ Division impossible
 Premier nombre ou quitter : quitter
 Au revoir.
 ```
+
+Releve avec les mêmes saisies, la sortie est identique à Avant jusqu'à `Position : 2`. Ensuite il y a les deux lignes avec `indexOf` (une note présente, une absente) puis mon second tableau `{14, 11, 16, 9, 13, 17, 12}` avec les mêmes méthodes de `Stats`.
+```
+Combien de notes ? 5
+Note 1 : 12
+Note 2 : 8
+Note 3 : 15
+Note 4 : 20
+Note 5 : 9
+Somme : 64
+Moyenne : 12.8
+Minimum : 8
+Maximum : 20
+Note à chercher : 15
+Position : 2
+Position du 15 : 2
+Position du 3 : -1
+Second tableau
+Somme : 92
+Moyenne : 13.142857142857142
+Minimum : 9
+Maximum : 17
+```

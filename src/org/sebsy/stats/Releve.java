@@ -25,41 +25,31 @@ public class Releve {
             notes[i] = note;
         }
 
-        // Une seule boucle pour tout calculer
-        int somme = 0;
-        int min = notes[0];
-        int max = notes[0];
-        for (int i = 0; i < notes.length; i++) {
-            somme = somme + notes[i];
-            if (notes[i] < min) {
-                min = notes[i];
-            }
-            if (notes[i] > max) {
-                max = notes[i];
-            }
-        }
-        double moyenne = (double) somme / notes.length;
+        System.out.println("Somme : " + Stats.somme(notes));
+        System.out.println("Moyenne : " + Stats.moyenne(notes));
+        System.out.println("Minimum : " + Stats.min(notes));
+        System.out.println("Maximum : " + Stats.max(notes));
 
-        System.out.println("Somme : " + somme);
-        System.out.println("Moyenne : " + moyenne);
-        System.out.println("Minimum : " + min);
-        System.out.println("Maximum : " + max);
-
-        // Recherche : -1 veut dire "pas trouvée"
         System.out.print("Note à chercher : ");
         int recherche = clavier.nextInt();
-        int position = -1;
-        for (int i = 0; i < notes.length; i++) {
-            if (notes[i] == recherche) {
-                position = i;
-                break;
-            }
-        }
+        int position = Stats.indexOf(notes, recherche);
 
         if (position == -1) {
             System.out.println("Cette note n'est pas dans le relevé");
         } else {
             System.out.println("Position : " + position);
         }
+
+        // Une note présente et une note absente
+        System.out.println("Position du 15 : " + Stats.indexOf(notes, 15));
+        System.out.println("Position du 3 : " + Stats.indexOf(notes, 3));
+
+        // Un second tableau, avec les mêmes méthodes
+        int[] semestre = {14, 11, 16, 9, 13, 17, 12};
+        System.out.println("Second tableau");
+        System.out.println("Somme : " + Stats.somme(semestre));
+        System.out.println("Moyenne : " + Stats.moyenne(semestre));
+        System.out.println("Minimum : " + Stats.min(semestre));
+        System.out.println("Maximum : " + Stats.max(semestre));
     }
 }
