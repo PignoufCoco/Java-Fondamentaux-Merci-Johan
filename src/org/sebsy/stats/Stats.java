@@ -9,13 +9,12 @@ public class Stats {
         return somme;
     }
 
-    // moyenne appelle somme, et on passe en double pour ne pas perdre les décimales
+    // Deux méthodes moyenne, une pour les int et une pour les double, car elles ne calculent pas pareil.
+    // Le compilateur choisit selon le type du tableau passé en paramètre (int[] ou double[]).
     static double moyenne(int[] tab) {
         return (double) somme(tab) / tab.length;
     }
 
-    // Deux méthodes moyenne : une pour les int, une pour les double, car le calcul n'est pas le même.
-    // Le compilateur choisit selon le type du tableau qu'on lui passe (int[] ou double[]).
     static double moyenne(double[] tab) {
         double somme = 0;
         for (int i = 0; i < tab.length; i++) {

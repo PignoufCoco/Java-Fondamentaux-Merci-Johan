@@ -526,7 +526,7 @@ La deuxième méthode `moyenne(double[])` est utilisée dans `Releve` sur trois 
 
 J'avais raison, ça ne compile pas. Voici le message, mot pour mot :
 ```
-src\org\sebsy\stats\Stats.java:57: error: method moyenne(int[]) is already defined in class Stats
+src\org\sebsy\stats\Stats.java:56: error: method moyenne(int[]) is already defined in class Stats
     static int moyenne(int[] valeurs) {
                ^
 1 error
