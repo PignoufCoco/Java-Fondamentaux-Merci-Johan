@@ -1,50 +1,53 @@
-
 package org.sebsy.calc;
 
 import java.util.Scanner;
 
 public class Calculatrice {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        boolean continuer = true;
-
-        do {
-            System.out.print("Premier nombre ou quitter : ");
-
-            if (scanner.hasNextDouble()) {
-                double nombre1 = scanner.nextDouble();
-
-                System.out.print("Opérateur : ");
-                char operateur = scanner.next().charAt(0);
-
-                System.out.print("Second nombre : ");
-                double nombre2 = scanner.nextDouble();
-
-                double resultat = switch (operateur) {
-                    case '+' -> nombre1 + nombre2;
-                    case '-' -> nombre1 - nombre2;
-                    case '*' -> nombre1 * nombre2;
-                    case '/' -> nombre2 != 0 ? nombre1 / nombre2 : 0;
-                    default -> 0;
-                };
-
-                if (operateur == '/' && nombre2 == 0) {
-                    System.out.println("Division impossible");
-                } else {
-                    System.out.println("Résultat = " + resultat);
-                }
-
-            } else {
-                String saisie = scanner.next();
-
-                if (saisie.equals("quitter")) {
-                    continuer = false;
-                }
-            }
-
-        } while (continuer);
-
+        Scanner clavier = new Scanner(System.in);
+        while (menu(clavier)) {
+        }
         System.out.println("Au revoir.");
-        scanner.close();
+        clavier.close();
+    }
+
+    // Affiche, lit, et renvoie true tant qu'on continue
+    static boolean menu(Scanner clavier) {
+        System.out.print("Premier nombre ou quitter : ");
+
+        if (!clavier.hasNextDouble()) {
+            String saisie = clavier.next();
+            return !saisie.equals("quitter");
+        }
+
+        double nombre1 = clavier.nextDouble();
+
+        System.out.print("Opérateur : ");
+        char operateur = clavier.next().charAt(0);
+
+        System.out.print("Second nombre : ");
+        double nombre2 = clavier.nextDouble();
+
+        if (operateur == '/' && nombre2 == 0) {
+            System.out.println("Division impossible");
+        } else {
+            afficher(calculer(nombre1, operateur, nombre2));
+        }
+        return true;
+    }
+
+    // Ne fait que calculer : pas de Scanner, pas d'affichage
+    static double calculer(double a, char op, double b) {
+        return switch (op) {
+            case '+' -> a + b;
+            case '-' -> a - b;
+            case '*' -> a * b;
+            case '/' -> b != 0 ? a / b : 0;
+            default -> 0;
+        };
+    }
+
+    static void afficher(double resultat) {
+        System.out.println("Résultat = " + resultat);
     }
 }

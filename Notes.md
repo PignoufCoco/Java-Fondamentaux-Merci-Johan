@@ -478,3 +478,18 @@ Maximum : 20
 Note à chercher : 15
 Position : 2
 ```
+
+## Après
+Calculatrice avec la même séquence, la sortie est identique à Avant (je l'ai comparée avec `cmp`). Le `main` fait 7 lignes.
+```
+Premier nombre ou quitter : 7
+Opérateur : +
+Second nombre : 8
+Résultat = 15.0
+Premier nombre ou quitter : 7
+Opérateur : /
+Second nombre : 0
+Division impossible
+Premier nombre ou quitter : quitter
+Au revoir.
+```
