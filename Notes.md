@@ -288,7 +288,13 @@ On voit bien que le programmes est en attentes de calculer la division réelle. 
 # **16.**
 A la fin tout s'affiche 
 
-## TP 01
+## TP 03
+# **1. / 2.**
+Le programme affiche 110 lignes en tout.
+La boucle extérieure tourne 10 fois (une par table) et affiche un titre à chaque tour, donc 10 lignes de titre.
+La boucle intérieure tourne 10 fois par table, donc 10 x 10 = 100 lignes de calcul.
+Au total 10 + 100 = 110 lignes, et en comptant la sortie j'ai bien 110.
+
 # **6. / 7.**
 ``` 
 
@@ -375,8 +381,15 @@ public class BoucleInfinie {
 }
 ```
 
+** 12. **
+La dernière valeur du compteur affichée avant l'arrêt était 1691601, je l'ai lancée depuis le terminal et je l'ai arrêtée au bout de 3 secondes environ.
+
 ** 11. **
 3. il y'aurai fizz ==> 27, Buzz ==> 14 et FizzBuzz ==> 6 fois et Nombres normaux ==> 53
+
+** 5. **
+Dans la sortie réelle j'ai compté : Fizz ==> 27, Buzz ==> 14, FizzBuzz ==> 6 et Nombres normaux ==> 53.
+Il n'y a aucun écart avec ma prédiction. La quinzième ligne est bien FizzBuzz.
 
 # TP 04
 ## Prédictions
