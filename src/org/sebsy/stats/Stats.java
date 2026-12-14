@@ -14,6 +14,16 @@ public class Stats {
         return (double) somme(tab) / tab.length;
     }
 
+    // Deux méthodes moyenne : une pour les int, une pour les double, car le calcul n'est pas le même.
+    // Le compilateur choisit selon le type du tableau qu'on lui passe (int[] ou double[]).
+    static double moyenne(double[] tab) {
+        double somme = 0;
+        for (int i = 0; i < tab.length; i++) {
+            somme = somme + tab[i];
+        }
+        return somme / tab.length;
+    }
+
     static int min(int[] tab) {
         int min = tab[0];
         for (int i = 0; i < tab.length; i++) {

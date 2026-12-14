@@ -51,5 +51,9 @@ public class Releve {
         System.out.println("Moyenne : " + Stats.moyenne(semestre));
         System.out.println("Minimum : " + Stats.min(semestre));
         System.out.println("Maximum : " + Stats.max(semestre));
+
+        // Une moyenne par matière : c'est la méthode moyenne(double[]) qui est appelée
+        double[] matieres = {13.5, 11.25, 15};
+        System.out.println("Moyenne des matières : " + Stats.moyenne(matieres));
     }
 }

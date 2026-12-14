@@ -516,3 +516,19 @@ Moyenne : 13.142857142857142
 Minimum : 9
 Maximum : 17
 ```
+
+# TP 05 - Approfondissement
+## Prédiction étape 11
+Je pense que ça ne compile pas. Les deux méthodes `moyenne(int[])` auraient le même nom et les mêmes paramètres, il n'y a que le type de retour qui change. Pour Java la signature c'est le nom et les paramètres, pas le type de retour, donc le compilateur ne saurait pas laquelle appeler.
+
+## Observations étape 10 / 11
+La deuxième méthode `moyenne(double[])` est utilisée dans `Releve` sur trois moyennes par matière `{13.5, 11.25, 15}` et affiche `Moyenne des matières : 13.25`.
+
+J'avais raison, ça ne compile pas. Voici le message, mot pour mot :
+```
+src\org\sebsy\stats\Stats.java:57: error: method moyenne(int[]) is already defined in class Stats
+    static int moyenne(int[] valeurs) {
+               ^
+1 error
+```
+J'ai retiré la méthode ensuite. Les deux `moyenne(int[])` ont la même signature, c'est la seule chose que le compilateur regarde pour choisir. Le type de retour n'en fait pas partie.
