@@ -377,3 +377,31 @@ public class BoucleInfinie {
 
 ** 11. **
 3. il y'aurai fizz ==> 27, Buzz ==> 14 et FizzBuzz ==> 6 fois et Nombres normaux ==> 53
+
+# TP 04
+## Prédictions
+7. a. elle va afficher la moyenne du tableau : 5
+   b. elle affichera 5.65
+   c. je pense qu'il vaudra -1.
+   d. 5
+
+## Observations
+```
+Moyenne en int : 5
+Moyenne en double : 5.647058823529412
+Max qui démarre à 0 : 0
+Max qui démarre à la première case : -1
+Position du 7 : 5
+```
+Ma prédiction c) était incomplète : j'ai mis -1 mais je n'ai pas séparé les deux cas. Si le max démarre à 0 il reste à 0, car aucune note n'est plus grande que 0, alors que s'il démarre à la première case il vaut -1. Les autres étaient justes.
+
+Avec les notes `12 8 15 20 9`
+```
+Somme : 64
+Moyenne : 12.8
+Minimum : 8
+Maximum : 20
+```
+
+## Recherche
+## Traces
